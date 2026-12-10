@@ -109,6 +109,11 @@ Rebuilding needs Java 17 and Android SDK platform 34 / build-tools 34.0.0. On Wi
 
 The build creates `launcher/out/calm-home.apk` and creates a local signing key if missing. A new key gets a random password saved beside it as `calmhome-local.password`, which Git ignores. Keys created by earlier builds keep the old development password `local-build-only`. Windows supports `CALM_HOME_KEY_PASSWORD` and shell builds support `KEYSTORE_PASS` to supply a password instead. Keep signing keys private and preserve the same key for updates. Rebuilt APKs need their own review and checksum update in the installer/docs before automatic deployment. A new signing key cannot update the included APK in place. Windows installation of the included APK needs no Java/build tools.
 
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to set up, check and release.
+Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT; see [LICENSE](LICENSE). Modified from Ansub Khan's TV Detox. App banners/icons are loaded from installed apps and belong to their respective owners. This repository does not distribute third-party app artwork, tests, TV backups or private signing/debugging keys.
