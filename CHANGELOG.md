@@ -1,4 +1,15 @@
-# Release notes
+# Changelog
+
+What changes for people using Calm Home, newest first. Each release on GitHub
+uses its section from this file as its release notes.
+
+Add a bullet under **Unreleased** in every pull request that changes what users
+get, under **Added**, **Changed**, **Fixed** or **Removed**. Releases are
+batched: a release pull request bumps the version, renames **Unreleased** to
+that version and date, and starts a new, empty **Unreleased** section above it.
+Older sections keep the format they were published with.
+
+## [Unreleased]
 
 ## 1.2.1 (installer fix, 26 October 2026; APK unchanged, still 1.2-choose-apps versionCode 3)
 
