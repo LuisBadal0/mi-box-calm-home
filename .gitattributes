@@ -1,3 +1,21 @@
+# Store text with LF line endings. PowerShell scripts keep LF here too:
+# SHA256SUMS.txt lists their checksums, which a CRLF checkout would change.
 * text=auto eol=lf
+
+# Never diff or convert binaries.
 *.apk binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
 *.zip binary
+*.exe binary
+*.dll binary
+*.msi binary
+*.xpi binary
+*.pdf binary
