@@ -21,6 +21,12 @@ The rest of this file is for changing the repository.
   `docs/` plus a lowercase, hyphenated name. Keep one focused change per branch.
 - Open a pull request using the template (Changes, Checks, Version). Merge only
   when the owner asks; merges are squash merges.
+- Releases are batched. A PR that changes what users get adds a bullet under
+  **Unreleased** in `CHANGELOG.md` and keeps the version.
+- Release only when the owner asks: a release PR on `chore/release-x.y.z`,
+  titled `Release x.y.z (vx.y.z)`, bumps the version files below and renames
+  **Unreleased** to `[x.y.z] - YYYY-MM-DD`, with a new, empty **Unreleased**
+  above it. The release itself is then published by hand (see "Version files").
 - Never commit TV backups, ADB keys, signing keys or their passwords, device
   identifiers or logs from a real TV. `.gitignore` covers the usual paths.
 - Tests and CI scenarios that use private TV data live outside this repository
@@ -28,6 +34,28 @@ The rest of this file is for changing the repository.
 - Hooks in `.claude/settings.json` (Claude Code) and `.codex/hooks.json`
   (Codex) run the same scripts in `.claude/hooks/`. Only the check before the
   agent stops does something here: it runs `check-files.sh`.
+- Keep real secrets outside the project folder. The deny rules in
+  `.claude/settings.json` stop Claude's file tools and simple shell reads
+  (`cat`, `head`, `tail`) of secret files, but a script or a search such as
+  `grep -r` can still open them, and Codex has no such rules.
+
+## Verification
+
+- Before saying a change is done, use the `verify` skill
+  (`.claude/skills/verify/SKILL.md`): run the checks, then check the change as
+  a person setting up a TV would meet it. Report what you ran and what it
+  showed in the PR's **Checks** section, including what was not verified.
+- Never say a check passed without running it in this session and showing its
+  output.
+- For a bug, first reproduce it with a check that fails where one can be
+  written here, then fix it and show the same check passing. Say plainly when a
+  fix could only be confirmed on a physical TV and was not.
+- Never skip a failing check, add sleeps, or retry until it passes. If you
+  cannot find the cause, say so.
+- A change never edits its own checks: do not change `check-files.sh`, CI,
+  hooks or `REVIEW.md` to make it pass. Changes to them get their own PR.
+- After three failed rounds of fixing the same problem, stop and ask the owner.
+- Reviews follow `REVIEW.md`.
 
 ## Commands
 

@@ -28,3 +28,37 @@ tests/
 ci/
 **/ci/
 TEST-RESULTS.md
+
+# From the project template: build output, dependencies, secrets, personal
+# settings, caches and editor files
+dist/
+build/
+out/
+releases/
+*.zip
+*.exe
+*.msi
+*.xpi
+node_modules/
+.venv/
+.venv-*/
+venv/
+*.py[cod]
+target/
+!.env.example
+*.key
+*.pfx
+credentials*.json
+tokens*.json
+private/
+.claude/settings.local.json
+*.tmp
+.cache/
+coverage/
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.lnk

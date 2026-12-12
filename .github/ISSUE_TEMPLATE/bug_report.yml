@@ -1,0 +1,43 @@
+name: Bug report
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove TV IP addresses, serial numbers, ADB keys, backups, account details and other personal data from anything you paste or attach.
+        For security problems, use **Security → Report a vulnerability** instead of an issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Calm Home or installer version
+      placeholder: e.g. 1.2.1
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: TV box and Android version
+      placeholder: e.g. Xiaomi Mi Box S (MIBOX4), Android 9
+  - type: textarea
+    id: logs
+    attributes:
+      label: Installer output or screenshots
+      description: Optional. Remove IP addresses, serial numbers and other personal data first.
