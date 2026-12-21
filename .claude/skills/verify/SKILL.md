@@ -23,18 +23,21 @@ start with `-PlanOnly`:
 pwsh -NoProfile -File .\Install-CalmHome-Unattended.ps1 -TvIp <ip> -PlanOnly
 ```
 
-`-PlanOnly` prints the plan without changing the TV.
+`-PlanOnly` connects to the TV over ADB, which can bring up its debugging
+authorization dialog, but changes no TV settings or apps. It saves an app
+inventory and the current settings under `tv-backup/`, prints that folder's
+path, and stops before the setup steps.
 
 ## 3. Use the change
 
-List the main user flows as "do this → expect that", so they double as the
-grading rubric:
+Expected results by type of change:
 
 - A changed guide → every command and parameter it quotes exists in
   `Install-CalmHome-Unattended.ps1` (read its `param` block) and its links
   work.
 - A changed installer → `check-files.sh` parses it, and `-PlanOnly` (only when
-  the owner asked) shows the expected plan.
+  the owner asked) finishes and saves the expected inventory and settings. Say
+  that the setup steps after it were not run.
 - A new APK → its checksum matches in all the places `check-files.sh` compares.
 
 Exercise the flows the change touches, plus one neighbouring flow it could

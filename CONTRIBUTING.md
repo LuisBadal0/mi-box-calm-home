@@ -9,7 +9,8 @@ check. Building the APK needs Java 17, Android SDK 34, `JAVA_HOME` and
 ## Run
 
 There is no local app to run: the installer only does something against a real
-TV over ADB. `-PlanOnly` prints the plan without changing the TV:
+TV over ADB. `-PlanOnly` connects to the TV and saves its app inventory and
+current settings under `tv-backup/`, without changing its settings or apps:
 
 ```powershell
 pwsh -NoProfile -File .\Install-CalmHome-Unattended.ps1 -TvIp <ip> -PlanOnly

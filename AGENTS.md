@@ -72,7 +72,7 @@ The rest of this file is for changing the repository.
 | Task  | Command |
 |-------|---------|
 | Check | `bash .github/scripts/check-files.sh` (checksums, and PowerShell parsing when `pwsh` is installed) |
-| Plan only, no TV changes | `pwsh -NoProfile -File .\Install-CalmHome-Unattended.ps1 -TvIp <ip> -PlanOnly` |
+| Plan only, no TV changes (connects over ADB, so only when asked) | `pwsh -NoProfile -File .\Install-CalmHome-Unattended.ps1 -TvIp <ip> -PlanOnly` |
 | Build (Windows) | `pwsh -NoProfile -File .\launcher\Build-Windows.ps1` (Java 17, Android SDK 34, `JAVA_HOME`, `ANDROID_HOME`) |
 | Build (macOS/Linux) | `cd launcher && sh build.sh` |
 
@@ -97,6 +97,7 @@ The rest of this file is for changing the repository.
 ## Project rules
 
 - While changing the repository, never run the installer against a TV, or any
-  other ADB command, unless you were asked to in this session. Use `-PlanOnly`
-  to inspect.
+  other ADB command, unless you were asked to in this session. When asked, start
+  with `-PlanOnly`: it changes no TV settings or apps, but it also connects over
+  ADB.
 - Say plainly what was not tried on a physical TV.
