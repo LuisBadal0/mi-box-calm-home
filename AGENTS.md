@@ -34,8 +34,9 @@ The rest of this file is for changing the repository.
 - Hooks in `.claude/settings.json` (Claude Code) and `.codex/hooks.json`
   (Codex) run the same scripts in `.claude/hooks/`. Only `run-checks.sh` does
   something here: it runs `check-files.sh` before the agent stops with
-  uncommitted changes or commits it hasn't pushed. Force-pushing is denied in
-  `.claude/settings.json`.
+  uncommitted changes or commits it hasn't pushed.
+- Never force-push. The deny rules in `.claude/settings.json` stop Claude's
+  usual ways of doing it, not every one, and Codex has no such rules.
 - Keep real secrets outside the project folder. The deny rules in
   `.claude/settings.json` stop Claude's file tools and simple shell reads
   (`cat`, `head`, `tail`) of secret files, but a script or a search such as
@@ -62,9 +63,9 @@ The rest of this file is for changing the repository.
   why each existing check changed.
 - After three failed rounds of fixing the same problem, stop and ask the owner.
 - Reviews follow `REVIEW.md`. Before opening a pull request, review the diff
-  with fresh context (`/code-review high`, plus `/security-review` when it
-  touches the installer's ADB commands, signing or CI). Fix each finding, or say
-  in **Checks** why it stays.
+  with fresh context: in Claude Code, `/code-review high`, plus
+  `/security-review` when it touches the installer's ADB commands, signing or
+  CI. Fix each finding, or say in **Checks** why it stays.
 
 ## Commands
 
