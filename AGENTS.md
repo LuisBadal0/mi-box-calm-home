@@ -72,6 +72,7 @@ The rest of this file is for changing the repository.
 | Task  | Command |
 |-------|---------|
 | Check | `bash .github/scripts/check-files.sh` (checksums, and PowerShell parsing when `pwsh` is installed) |
+| Test the hooks | `bash .claude/hooks/test-hooks.sh` (after changing anything in `.claude/hooks/`) |
 | Plan only, no TV changes (connects over ADB, so only when asked) | `pwsh -NoProfile -File .\Install-CalmHome-Unattended.ps1 -TvIp <ip> -PlanOnly` |
 | Build (Windows) | `pwsh -NoProfile -File .\launcher\Build-Windows.ps1` (Java 17, Android SDK 34, `JAVA_HOME`, `ANDROID_HOME`) |
 | Build (macOS/Linux) | `cd launcher && sh build.sh` |

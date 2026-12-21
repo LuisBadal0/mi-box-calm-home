@@ -39,6 +39,7 @@ Expected results by type of change:
   the owner asked) finishes and saves the expected inventory and settings. Say
   that the setup steps after it were not run.
 - A new APK → its checksum matches in all the places `check-files.sh` compares.
+- A changed hook → `bash .claude/hooks/test-hooks.sh` prints `ok` for every case.
 
 Exercise the flows the change touches, plus one neighbouring flow it could
 break. Say plainly what was not tried on a physical TV.
