@@ -51,6 +51,7 @@ target/
 credentials*.json
 tokens*.json
 private/
+secrets/
 .claude/settings.local.json
 *.tmp
 .cache/
