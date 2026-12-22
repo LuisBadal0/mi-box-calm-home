@@ -9,7 +9,8 @@ check. Building the APK needs Java 17, Android SDK 34, `JAVA_HOME` and
 ## Run
 
 There is no local app to run: the installer only does something against a real
-TV over ADB. `-PlanOnly` prints the plan without changing the TV:
+TV over ADB. `-PlanOnly` connects to the TV and saves its app inventory and
+current settings under `tv-backup/`, without changing its settings or apps:
 
 ```powershell
 pwsh -NoProfile -File .\Install-CalmHome-Unattended.ps1 -TvIp <ip> -PlanOnly
@@ -32,16 +33,17 @@ the installer and the setup guides, and that the PowerShell scripts parse (when
 
 Before opening a pull request, run the change as a user would and write what
 you ran and saw in **Checks**. For agents this is the `verify` skill in
-`.claude/skills/verify/`. Of the scripts in `.claude/hooks/`, only the one
-that runs when the agent stops does something here: it runs `check-files.sh`
-and sends the agent back to fix failures. The setup and format scripts have
-nothing to do in this repository. Claude Code runs them from
-`.claude/settings.json` and Codex from `.codex/hooks.json`. Codex asks you to
-trust the project's hooks the first time, and again after they change
-(`/hooks`). On Windows both run the scripts with Git Bash, which must be
-installed. `bash .claude/hooks/test-hooks.sh` tests the scripts. Reviews
-follow [REVIEW.md](REVIEW.md); change it, tests, CI or hooks in their own
-pull request.
+`.claude/skills/verify/`. Of the scripts in `.claude/hooks/`, only
+`run-checks.sh` does something here: whenever the agent finishes with
+uncommitted changes or commits it hasn't pushed, it runs `check-files.sh` and
+sends the agent back to fix failures (CI checks what is pushed, once it has a
+pull request). The setup script has nothing to do in this repository. Claude
+Code runs them from `.claude/settings.json` and Codex from `.codex/hooks.json`.
+Codex asks you to trust the project's hooks the first time, and again after they
+change (`/hooks`). On Windows both run the scripts with Git Bash, which must be
+installed. `bash .claude/hooks/test-hooks.sh` tests `run-checks.sh`. Reviews
+follow [REVIEW.md](REVIEW.md); change it, CI or hooks in their own pull request.
+A new check for a change goes in the same pull request as the change.
 
 ## Branches and pull requests
 

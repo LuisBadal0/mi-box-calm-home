@@ -23,8 +23,14 @@
       "Read(**/*.jks)",
       "Read(**/*.keystore)",
       "Read(**/*.password)",
-      "Bash(git push --force*)",
+      "Bash(git push *--force*)",
       "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)",
+      "PowerShell(git push *--force*)",
+      "PowerShell(git push -f*)",
+      "PowerShell(git push * -f*)",
+      "PowerShell(git push * +*)",
       "Bash(rm -rf*)"
     ]
   },
@@ -37,18 +43,6 @@
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/setup.sh\"",
             "timeout": 600
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|MultiEdit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/format.sh\"",
-            "timeout": 60
           }
         ]
       }

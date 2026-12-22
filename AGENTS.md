@@ -32,8 +32,11 @@ The rest of this file is for changing the repository.
 - Tests and CI scenarios that use private TV data live outside this repository
   on purpose. Do not add them here.
 - Hooks in `.claude/settings.json` (Claude Code) and `.codex/hooks.json`
-  (Codex) run the same scripts in `.claude/hooks/`. Only the check before the
-  agent stops does something here: it runs `check-files.sh`.
+  (Codex) run the same scripts in `.claude/hooks/`. Only `run-checks.sh` does
+  something here: it runs `check-files.sh` before the agent stops with
+  uncommitted changes or commits it hasn't pushed.
+- Never force-push. The deny rules in `.claude/settings.json` stop Claude's
+  usual ways of doing it, not every one, and Codex has no such rules.
 - Keep real secrets outside the project folder. The deny rules in
   `.claude/settings.json` stop Claude's file tools and simple shell reads
   (`cat`, `head`, `tail`) of secret files, but a script or a search such as
@@ -52,17 +55,25 @@ The rest of this file is for changing the repository.
   fix could only be confirmed on a physical TV and was not.
 - Never skip a failing check, add sleeps, or retry until it passes. If you
   cannot find the cause, say so.
-- A change never edits its own checks: do not change `check-files.sh`, CI,
-  hooks or `REVIEW.md` to make it pass. Changes to them get their own PR.
+- A change never loosens its own checks: don't weaken, skip or delete a check,
+  or change `check-files.sh`, CI, hooks or `REVIEW.md`, to make it pass. Changes
+  to CI, hooks and `REVIEW.md` get their own PR. A new check for the change, such
+  as one in `check-files.sh` that reproduces a bug, belongs in the same PR, and
+  so do updates to checks for behaviour it changes on purpose; **Checks** says
+  why each existing check changed.
 - After three failed rounds of fixing the same problem, stop and ask the owner.
-- Reviews follow `REVIEW.md`.
+- Reviews follow `REVIEW.md`. Before opening a pull request, review the diff
+  with fresh context: in Claude Code, `/code-review high`, plus
+  `/security-review` when it touches the installer's ADB commands, signing or
+  CI. Fix each finding, or say in **Checks** why it stays.
 
 ## Commands
 
 | Task  | Command |
 |-------|---------|
 | Check | `bash .github/scripts/check-files.sh` (checksums, and PowerShell parsing when `pwsh` is installed) |
-| Plan only, no TV changes | `pwsh -NoProfile -File .\Install-CalmHome-Unattended.ps1 -TvIp <ip> -PlanOnly` |
+| Test the hooks | `bash .claude/hooks/test-hooks.sh` (after changing anything in `.claude/hooks/`) |
+| Plan only, no TV changes (connects over ADB, so only when asked) | `pwsh -NoProfile -File .\Install-CalmHome-Unattended.ps1 -TvIp <ip> -PlanOnly` |
 | Build (Windows) | `pwsh -NoProfile -File .\launcher\Build-Windows.ps1` (Java 17, Android SDK 34, `JAVA_HOME`, `ANDROID_HOME`) |
 | Build (macOS/Linux) | `cd launcher && sh build.sh` |
 
@@ -87,6 +98,7 @@ The rest of this file is for changing the repository.
 ## Project rules
 
 - While changing the repository, never run the installer against a TV, or any
-  other ADB command, unless you were asked to in this session. Use `-PlanOnly`
-  to inspect.
+  other ADB command, unless you were asked to in this session. When asked, start
+  with `-PlanOnly`: it changes no TV settings or apps, but it also connects over
+  ADB.
 - Say plainly what was not tried on a physical TV.
